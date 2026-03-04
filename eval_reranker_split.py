@@ -33,3 +33,11 @@ print("Evaluated users:", len(ranks))
 for k in [1, 5, 10, 20]:
     print(f"HitRate@{k}:", round(hitrate_at_k(ranks, k), 4))
 print("nDCG@10:", round(ndcg_at_k(ranks, 10), 4))
+
+
+# Evaluated users: 113
+# HitRate@1: 0.0177
+# HitRate@5: 0.0885
+# HitRate@10: 0.177
+# HitRate@20: 0.2832
+# nDCG@10: 0.0775

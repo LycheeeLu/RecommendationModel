@@ -22,12 +22,13 @@ V_t = torch.tensor(V, dtype=torch.float32).to(device)
 
 # Same towers as training
 class Tower(nn.Module):
-    def __init__(self, in_dim=1536, hidden=256, out_dim=64, dropout=0.0):
+    def __init__(self, in_dim=1536, hidden=256, out_dim=64, dropout=0.1):
         super().__init__()
         self.net = nn.Sequential(
             nn.Linear(in_dim, hidden), #0
             nn.ReLU(), #1
-            nn.Linear(hidden, out_dim), #2
+            nn.Dropout(dropout), #2 to fit the training model architecutre, but set to 0.1 same as training
+            nn.Linear(hidden, out_dim), #3
         )
     def forward(self, x):
         x = self.net(x)
@@ -84,3 +85,11 @@ print("Evaluated users:", len(ranks))
 for k in [1, 5, 10, 20]:
     print(f"HitRate@{k}:", round(hitrate_at_k(ranks, k), 4))
 print("nDCG@10:", round(ndcg_at_k(ranks, 10), 4))
+
+
+#Evaluated users: 413
+#HitRate@1: 0.0048
+#HitRate@5: 0.0121
+#HitRate@10: 0.0194
+#HitRate@20: 0.0436
+#nDCG@10: 0.0109

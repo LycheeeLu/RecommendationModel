@@ -1,2 +1,3 @@
-.envreview_embeddings.npy
+.env
 review_embeddings.npy
+user_embeddings.npy
